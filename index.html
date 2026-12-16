@@ -1,177 +1,616 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ORENZO Premium Lifestyle — clothing, bedsheets and watches in Faisalabad, Pakistan.">
+<meta name="description" content="ORENZO Premium Lifestyle">
 <meta name="theme-color" content="#14233f">
 <title>ORENZO — Premium Lifestyle</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{--navy:#14233f;--navy2:#1d3154;--gold:#c6a66b;--cream:#f7f5f0;--sand:#e9e1d5;--ink:#18243a;--muted:#777;--line:#e8e1d8;--white:#fff;--green:#16834a}
+:root {
+  --navy:#14233f;
+  --gold:#c6a66b;
+  --cream:#f7f5f0;
+  --ink:#18243a;
+  --muted:#777;
+  --line:#e8e1d8;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#fff}
-a{color:inherit;text-decoration:none}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.announcement{background:var(--navy);color:#f8f1e5;text-align:center;padding:10px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
-.brand{display:flex;align-items:center;gap:11px}
-.monogram{width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:20px Georgia}
-.brandname{font:25px Georgia;letter-spacing:4px}
-.brandname small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);margin-top:4px}
-nav{display:flex;gap:25px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
-nav a:hover,.textlink:hover{color:var(--gold)}
-.head-actions{display:flex;align-items:center;gap:16px;font-size:12px}
-.iconbtn{border:0;background:transparent;color:var(--navy);padding:8px}
-.hamb{display:none;border:0;background:none;font-size:24px}
-.hero{height:min(690px,75vw);min-height:490px;position:relative;overflow:hidden;background:#333;color:white}
-.slides,.slide{position:absolute;inset:0}
-.slide{opacity:0;visibility:hidden;transition:opacity .8s ease;background-size:cover;background-position:center;display:flex;align-items:center;padding:7%}
-.slide.active{opacity:1;visibility:visible}
-.slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,32,.75),rgba(10,18,32,.08))}
-.hero-copy{position:relative;z-index:1;max-width:570px}
-.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-.hero h1{font:normal clamp(43px,6.2vw,78px)/1.04 Georgia,serif;margin:20px 0}
-.hero p{font-size:14px;line-height:1.9;color:#f1eee8;max-width:440px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:14px 23px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;transition:.2s}
-.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
-.btn.light{background:#fff;color:var(--navy);border-color:#fff;margin-top:15px}
-.btn.outline{background:transparent;color:var(--navy)}
-.slider-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff88;background:#ffffff22;color:#fff;border-radius:50%;font-size:22px}
-.slider-arrow.prev{left:22px}
-.slider-arrow.next{right:22px}
-.dots{position:absolute;z-index:3;bottom:25px;left:0;right:0;display:flex;justify-content:center;gap:9px}
-.dot{width:8px;height:8px;border:0;border-radius:50%;background:#ffffff80;padding:0}
-.dot.active{background:var(--gold);width:24px;border-radius:10px}
-.trustbar{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 6%;background:var(--cream);gap:14px;text-align:center}
-.trustbar div{font-size:11px;letter-spacing:.5px}
-.trustbar b{display:block;font:16px Georgia;margin-bottom:5px;color:var(--navy)}
-.section{padding:76px 6%}
-.section-head{text-align:center;margin:0 auto 35px;max-width:650px}
-.section-head h2,.banner-copy h2{font:normal clamp(30px,4vw,45px) Georgia,serif;margin:12px 0}
-.section-head p,.muted{font-size:13px;line-height:1.8;color:var(--muted)}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.category{height:350px;position:relative;overflow:hidden;background:var(--cream)}
-.category img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.category:hover img{transform:scale(1.06)}
-.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0009)}
-.category span{position:absolute;z-index:1;bottom:23px;left:22px;color:#fff;font:27px Georgia}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:#fff;padding:10px 14px;font-size:10px;letter-spacing:1px}
-.filter.active,.filter:hover{background:var(--navy);color:#fff}
-.searchbox{border:1px solid var(--line);padding:10px 12px;min-width:210px;font-size:12px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.product{position:relative;min-width:0}
-.product-image{position:relative;background:var(--cream);overflow:hidden}
-.product img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:.4s}
-.product:hover img{transform:scale(1.035)}
-.product-badge{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
-.heart{position:absolute;right:10px;top:8px;border:0;background:#fff;color:var(--navy);border-radius:50%;width:33px;height:33px;font-size:18px}
-.product h3{font:17px Georgia;margin:13px 0 5px}
-.meta{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-.price{font-size:13px;margin-top:9px}
-.add{width:100%;margin-top:12px;background:#fff;border:1px solid var(--navy);padding:12px;text-transform:uppercase;letter-spacing:1px;font-size:9px}
-.add:hover{background:var(--navy);color:#fff}
-.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
-.promo{background:var(--navy);color:#fff;text-align:center;padding:48px 20px}
-.promo h2{font:normal 34px Georgia;margin:8px}
-.promo p{color:#d9d6d0;font-size:13px;line-height:1.7}
-.promo .btn{background:var(--gold);border-color:var(--gold)}
-.banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--cream)}
-.banner img{width:100%;height:440px;object-fit:cover}
-.banner-copy{padding:10%}
-.banner-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.benefit{text-align:center;padding:25px 18px;border:1px solid var(--line)}
-.benefit .symbol{font-size:25px;color:var(--gold)}
-.benefit h3{font:19px Georgia}
-.benefit p{font-size:12px;line-height:1.7;color:var(--muted)}
-.reviews{background:var(--cream)}
-.reviewgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.review{background:white;padding:24px}
-.stars{color:var(--gold);letter-spacing:3px}
-.review p{font-size:13px;line-height:1.8;color:#555}
-.review b{font:16px Georgia}
-.newsletter{padding:55px 6%;text-align:center;background:#fdfcf9}
-.newsletter form{display:flex;max-width:470px;margin:20px auto 0}
-.newsletter input{flex:1;min-width:0;border:1px solid var(--line);padding:14px}
-.newsletter button{border:0;background:var(--navy);color:#fff;padding:0 20px;font-size:10px;letter-spacing:1px}
-footer{background:var(--navy);color:#eee7dc;padding:55px 6% 25px}
-.footgrid{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:30px}
-.footgrid p,.footgrid a{color:#c7beb1;font-size:12px;line-height:2}
-.footgrid h4{font:18px Georgia}
-.socials{display:flex;gap:12px;margin-top:15px}
-.socials a{border:1px solid #ffffff55;padding:8px 10px}
-.copyright{border-top:1px solid #ffffff30;margin-top:35px;padding-top:20px;color:#aaa;font-size:10px}
-.float-whatsapp{position:fixed;right:20px;bottom:20px;z-index:25;background:#20b75a;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 20px #0003}
-.cart-panel{position:fixed;right:-460px;top:0;width:min(430px,100%);height:100vh;background:#fff;z-index:40;box-shadow:-10px 0 40px #0002;padding:24px;transition:.3s;overflow:auto}
-.cart-panel.open{right:0}
-.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}
-.cart-row{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
-.cart-row img{width:70px;height:85px;object-fit:cover}
-.cart-row small{display:block;color:var(--muted);margin:7px 0}
-.cart-row button{border:0;background:none;text-decoration:underline;font-size:10px}
+a{text-decoration:none;color:inherit}
+.top{background:var(--navy);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:5}
+.logo{font:28px Georgia;letter-spacing:4px;color:var(--navy)}
+.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);text-align:center}
+nav{display:flex;gap:22px;font-size:12px}
+nav a:hover{color:var(--gold)}
+.header-actions button{background:none;border:0;padding:8px}
+.hero{background:linear-gradient(90deg,#101d35dd,#101d3533),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800') center/cover;min-height:520px;color:white;display:flex;align-items:center;padding:8%}
+.hero-content{max-width:550px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}
+.hero h1{font:clamp(42px,6vw,75px) Georgia;margin:20px 0}
+.hero p{line-height:1.8;color:#eee}
+.btn{display:inline-block;background:var(--navy);color:white;border:1px solid var(--navy);padding:14px 22px;font-size:11px;letter-spacing:1px}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font:38px Georgia;margin:10px}
+.heading p{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{height:300px;position:relative;overflow:hidden;background:var(--cream)}
+.category img{width:100%;height:100%;object-fit:cover}
+.category span{position:absolute;bottom:20px;left:20px;color:white;font:28px Georgia;text-shadow:0 2px 8px #000}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.filters button{padding:10px 17px;background:white;border:1px solid var(--line);font-size:11px}
+.filters button.active{background:var(--navy);color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{min-width:0}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream)}
+.product h3{font:18px Georgia;margin:12px 0 5px}
+.product small{color:var(--muted)}
+.price{margin:10px 0;font-weight:bold}
+.add{width:100%;padding:12px;background:white;border:1px solid var(--navy);font-size:10px;letter-spacing:1px}
+.add:hover{background:var(--navy);color:white}
+.empty{text-align:center;grid-column:1/-1;padding:30px;color:var(--muted)}
+.promo{background:var(--navy);color:white;text-align:center;padding:50px 20px}
+.promo h2{font:35px Georgia}
+footer{background:var(--navy);color:white;padding:45px 6%}
+footer p{color:#ccc;font-size:13px;line-height:1.8}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+.cart{position:fixed;right:-420px;top:0;width:min(400px,100%);height:100vh;background:white;z-index:20;padding:22px;box-shadow:0 0 30px #0002;overflow:auto;transition:.3s}
+.cart.open{right:0}
+.cart-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:65px;height:75px;object-fit:cover}
+.cart-item button{border:0;background:none;text-decoration:underline}
 .total{display:flex;justify-content:space-between;padding:20px 0;font-weight:bold}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:60;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
-.modal-box{background:#fff;padding:26px;width:min(650px,100%);max-height:92vh;overflow:auto}
-.modal-box h2{font:30px Georgia}
-.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;border:1px solid var(--line);margin:6px 0 13px}
-.close{float:right;border:0;background:none;font-size:25px}
-.note{font-size:11px;color:var(--muted);line-height:1.7}
-.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.adminbar button,.smallbtn{padding:9px 12px;border:1px solid var(--line);background:#fff;font-size:11px}
-.adminbar button.active{background:var(--navy);color:#fff}
-.admin-table{width:100%;border-collapse:collapse;font-size:12px}
-.admin-table th,.admin-table td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
-.admin-table th{background:var(--cream)}
-.admin-statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--cream);padding:17px}
-.stat b{display:block;font:24px Georgia;margin-top:7px}
-.admin-warning{background:#fff6e8;padding:12px;font-size:11px;line-height:1.6;color:#75531c;margin:12px 0}
-.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.admin-form .full{grid-column:1/-1}
-@media(max-width:900px){
-nav{gap:13px}
-.products{grid-template-columns:repeat(3,1fr)}
-.footgrid{grid-template-columns:1fr 1fr}
-.category{height:280px}
+.modal-box{background:white;padding:25px;width:min(600px,100%);max-height:90vh;overflow:auto}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--line)}
+.close{float:right;background:none;border:0;font-size:23px}
+.admin-list{width:100%;border-collapse:collapse;font-size:12px}
+.admin-list td,.admin-list th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+.float-wa{position:fixed;right:20px;bottom:20px;background:#20b75a;color:white;border-radius:50%;padding:17px;z-index:10}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:1fr}
+ .category{height:240px}
+ nav{gap:10px}
 }
-@media(max-width:650px){
-header{height:70px;padding:0 4%}
-.brandname{font-size:21px}
-.monogram{width:37px;height:37px}
-nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:20px;flex-direction:column;box-shadow:0 10px 15px #0001}
-.menu-open nav{display:flex}
-.hamb{display:block}
-.head-actions{gap:5px}
-.hero{min-height:510px;height:75vh;max-height:650px}
-.slide{padding:9%}
-.hero h1{font-size:47px}
-.slider-arrow{width:35px;height:35px}
-.slider-arrow.prev{left:10px}
-.slider-arrow.next{right:10px}
-.trustbar{grid-template-columns:repeat(2,1fr);padding:18px 4%}
-.section{padding:55px 4%}
-.categories{gap:9px}
-.category{height:205px}
-.category span{font-size:20px;left:13px;bottom:15px}
-.products{grid-template-columns:repeat(2,1fr);gap:14px}
-.toolbar{align-items:stretch;flex-direction:column}
-.searchbox{width:100%}
-.banner{grid-template-columns:1fr}
-.banner img{height:280px}
-.banner-copy{padding:9%}
-.benefits,.reviewgrid{grid-template-columns:1fr}
-.footgrid{grid-template-columns:1fr}
-.admin-statgrid{grid-template-columns:1fr 1fr}
-.admin-form{grid-template-columns:1fr}
-.admin-form .full{grid-column:auto}
+@media(max-width:600px){
+ header{padding:15px 4%;flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center;padding-top:15px;flex-wrap:wrap}
+ .hero{min-height:470px}
+ .section{padding:45px 4%}
+ .footer-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
+
+<body>
+<div class="top">WELCOME TO ORENZO — PREMIUM LIFESTYLE</div>
+
+<header>
+  <a href="#" class="logo">ORENZO<small>PREMIUM LIFESTYLE</small></a>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#collections">COLLECTIONS</a>
+    <a href="#products">SHOP</a>
+    <a href="#footer">CONTACT</a>
+  </nav>
+  <div class="header-actions">
+    <button onclick="openCart()">🛍 Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="openAdmin()">⚙ Admin</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE ART OF EVERYDAY LUXURY</div>
+    <h1>Elegance in Every Detail.</h1>
+    <p>Discover thoughtfully selected clothing, home essentials and timeless accessories with ORENZO Premium Lifestyle.</p>
+    <a href="#products" class="btn gold">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="collections">
+  <div class="heading">
+    <div class="eyebrow">OUR COLLECTIONS</div>
+    <h2>Discover ORENZO</h2>
+    <p>Premium selections for your lifestyle.</p>
+  </div>
+  <div class="categories">
+    <a href="#products" onclick="setCategory('Clothing')">
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Clothing">
+        <span>Clothing</span>
+      </div>
+    </a>
+    <a href="#products" onclick="setCategory('Bedsheets')">
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700" alt="Bedsheets">
+        <span>Home & Bedsheets</span>
+      </div>
+    </a>
+    <a href="#products" onclick="setCategory('Watches')">
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700" alt="Watches">
+        <span>Watches</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="heading">
+    <div class="eyebrow">THE ORENZO EDIT</div>
+    <h2>Our Products</h2>
+    <p>Explore our latest collection.</p>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Clothing',this)">Clothing</button>
+    <button onclick="setCategory('Bedsheets',this)">Bedsheets</button>
+    <button onclick="setCategory('Watches',this)">Watches</button>
+  </div>
+
+  <input id="search" placeholder="Search products..." oninput="renderProducts()" style="width:100%;padding:13px;border:1px solid #ddd;margin-bottom:22px">
+
+  <div class="products" id="productGrid">
+    <div class="empty">Loading ORENZO collection...</div>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="eyebrow">ORENZO PREMIUM LIFESTYLE</div>
+  <h2>Style. Comfort. Confidence.</h2>
+  <p>Discover a lifestyle where every detail matters.</p>
+  <a href="#products" class="btn gold">SHOP NOW</a>
+</section>
+
+<section class="section">
+  <div class="heading">
+    <div class="eyebrow">WHY ORENZO</div>
+    <h2>A Better Shopping Experience</h2>
+  </div>
+  <div class="categories">
+    <div class="heading"><h2>✦</h2><b>Carefully Selected</b><p>Products selected with attention to quality.</p></div>
+    <div class="heading"><h2>◇</h2><b>Customer Support</b><p>Support for your shopping queries.</p></div>
+    <div class="heading"><h2>✧</h2><b>Timeless Style</b><p>Everyday essentials and elegant choices.</p></div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="logo" style="color:white">ORENZO<small>PREMIUM LIFESTYLE</small></div>
+      <p>Clothing, home essentials and accessories.<br>Faisalabad, Punjab, Pakistan.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p><a href="#home">Home</a><br><a href="#products">Shop</a><br><a href="#collections">Collections</a></p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>For orders and enquiries, contact us through WhatsApp.</p>
+    </div>
+  </div>
+  <p>© <span id="year"></span> ORENZO Premium Lifestyle. All rights reserved.</p>
+</footer>
+
+<a class="float-wa" id="waLink" href="#" target="_blank" aria-label="WhatsApp">✆</a>
+
+<!-- CART -->
+<div class="cart" id="cartPanel">
+  <div class="cart-head">
+    <h2>Your Cart</h2>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">PKR 0</span></div>
+  <button class="btn" style="width:100%" onclick="checkout()">CHECKOUT ON WHATSAPP</button>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('adminModal')">×</button>
+    <h2>ORENZO Admin</h2>
+    <div id="loginArea">
+      <p class="notice">Sign in using your authorised admin account.</p>
+      <label>Email</label>
+      <input type="email" id="adminEmail" placeholder="Admin email">
+      <label>Password</label>
+      <input type="password" id="adminPassword" placeholder="Password">
+      <button class="btn" style="width:100%" onclick="adminLogin()">LOGIN</button>
+      <p id="loginMessage" class="notice"></p>
+    </div>
+
+    <div id="dashboard" style="display:none">
+      <p>Admin dashboard</p>
+      <button class="btn" onclick="showProductForm()">ADD PRODUCT</button>
+      <button class="btn" onclick="loadAdminProducts()">REFRESH</button>
+      <button class="btn" onclick="adminLogout()">LOGOUT</button>
+
+      <div id="productForm" style="display:none;margin-top:20px">
+        <h3 id="formTitle">Add Product</h3>
+        <input id="pSku" placeholder="SKU e.g. OR-CL-001">
+        <input id="pName" placeholder="Product name">
+        <select id="pCategory">
+          <option value="Clothing">Clothing</option>
+          <option value="Bedsheets">Bedsheets</option>
+          <option value="Watches">Watches</option>
+        </select>
+        <textarea id="pDescription" placeholder="Product description"></textarea>
+        <input id="pPrice" type="number" min="0" placeholder="Selling price (PKR)">
+        <input id="pStock" type="number" min="0" placeholder="Stock quantity">
+        <input id="pImage" placeholder="Product image URL">
+        <input id="pBadge" placeholder="Badge (e.g. NEW)">
+        <label><input type="checkbox" id="pFeatured"> Featured product</label>
+        <label><input type="checkbox" id="pActive" checked> Active product</label>
+        <button class="btn" onclick="saveProduct()">SAVE PRODUCT</button>
+        <button class="btn" onclick="cancelForm()">CANCEL</button>
+        <p id="formMessage" class="notice"></p>
+      </div>
+
+      <h3>Manage Products</h3>
+      <div id="adminProducts">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL = "https://vuqejxphbicdkcnnwazq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FgEVz289scbjqWYfnvpWug_xYX8jDRd";
+
+/* Your authorised Supabase admin user ID */
+const ADMIN_ID = "08eda8b9-5120-48ef-9203-6c5c7eadb9e8";
+
+/* Replace with your own WhatsApp business number, country code included.
+   Example format: 923001234567 (digits only, no + or spaces). */
+const WHATSAPP_NUMBER = "REPLACE_WITH_YOUR_BUSINESS_NUMBER";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products = [];
+let cart = [];
+let category = "All";
+let editingId = null;
+let currentUser = null;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("waLink").href =
+  "https://wa.me/" + WHATSAPP_NUMBER;
+
+/* LOAD PUBLIC PRODUCTS */
+async function loadProducts(){
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = '<div class="empty">Loading products...</div>';
+
+  const {data,error} = await db.from("products")
+    .select("*")
+    .eq("is_active",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    grid.innerHTML = '<div class="empty">Unable to load products. Please refresh the page.</div>';
+    console.error(error);
+    return;
+  }
+
+  products = data || [];
+  renderProducts();
+}
+
+/* DISPLAY PRODUCTS */
+function renderProducts(){
+  const grid = document.getElementById("productGrid");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (category === "All" || p.category === category) &&
+    ((p.name || "").toLowerCase().includes(search) ||
+     (p.description || "").toLowerCase().includes(search))
+  );
+
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty">No products available in this collection yet.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <article class="product">
+      <img src="${escapeHTML(p.image_url || '')}" alt="${escapeHTML(p.name)}"
+        onerror="this.src='https://placehold.co/600x750/f7f5f0/14233f?text=ORENZO'">
+      <small>${escapeHTML(p.category)}</small>
+      <h3>${escapeHTML(p.name)}</h3>
+      <div class="price">PKR ${Number(p.price).toLocaleString("en-PK")}</div>
+      <button class="add" onclick="addToCart('${p.id}')">ADD TO CART</button>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function setCategory(value,button){
+  category = value;
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  renderProducts();
+}
+
+/* CART */
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  if(!product) return;
+  const existing = cart.find(p=>p.id===id);
+  if(existing) existing.quantity++;
+  else cart.push({...product,quantity:1});
+  updateCart();
+  openCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,p)=>sum+p.quantity,0);
+
+  document.getElementById("cartItems").innerHTML = cart.length
+    ? cart.map(p=>`
+      <div class="cart-item">
+        <img src="${escapeHTML(p.image_url || '')}" alt="">
+        <div>
+          <b>${escapeHTML(p.name)}</b>
+          <small>PKR ${Number(p.price).toLocaleString("en-PK")} × ${p.quantity}</small>
+          <button onclick="removeCart('${p.id}')">Remove</button>
+        </div>
+      </div>`).join("")
+    : "<p>Your cart is empty.</p>";
+
+  const total = cart.reduce((sum,p)=>sum+Number(p.price)*p.quantity,0);
+  document.getElementById("cartTotal").textContent =
+    "PKR " + total.toLocaleString("en-PK");
+}
+
+function removeCart(id){
+  cart = cart.filter(p=>p.id!==id);
+  updateCart();
+}
+
+function openCart(){document.getElementById("cartPanel").classList.add("open")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open")}
+
+function checkout(){
+  if(!cart.length){alert("Your cart is empty.");return;}
+  if(WHATSAPP_NUMBER.includes("REPLACE")){
+    alert("Please add your business WhatsApp number in the website code first.");
+    return;
+  }
+
+  const total = cart.reduce((sum,p)=>sum+Number(p.price)*p.quantity,0);
+  let message = "Assalam-o-Alaikum ORENZO! I want to place an order:%0A%0A";
+
+  cart.forEach(p=>{
+    message += encodeURIComponent(
+      p.name + " × " + p.quantity + " — PKR " +
+      (Number(p.price)*p.quantity).toLocaleString("en-PK")
+    ) + "%0A";
+  });
+
+  message += encodeURIComponent("\nTotal: PKR "+total.toLocaleString("en-PK"));
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank");
+}
+
+/* ADMIN LOGIN */
+function openAdmin(){
+  document.getElementById("adminModal").classList.add("open");
+  checkAdmin();
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("open");
+}
+
+async function checkAdmin(){
+  const {data} = await db.auth.getSession();
+  const user = data.session?.user;
+  if(user && user.id===ADMIN_ID){
+    currentUser = user;
+    showDashboard();
+  }else{
+    currentUser = null;
+    document.getElementById("loginArea").style.display="block";
+    document.getElementById("dashboard").style.display="none";
+  }
+}
+
+async function adminLogin(){
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const msg = document.getElementById("loginMessage");
+  msg.textContent = "Signing in...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    msg.textContent = error.message;
+    return;
+  }
+
+  if(data.user.id!==ADMIN_ID){
+    await db.auth.signOut();
+    msg.textContent = "This account is not authorised as ORENZO admin.";
+    return;
+  }
+
+  currentUser = data.user;
+  showDashboard();
+}
+
+function showDashboard(){
+  document.getElementById("loginArea").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  loadAdminProducts();
+}
+
+async function adminLogout(){
+  await db.auth.signOut();
+  currentUser = null;
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("loginArea").style.display="block";
+  document.getElementById("productForm").style.display="none";
+}
+
+/* ADMIN PRODUCT MANAGEMENT */
+function showProductForm(){
+  editingId = null;
+  document.getElementById("formTitle").textContent="Add Product";
+  document.getElementById("productForm").style.display="block";
+
+  ["pSku","pName","pDescription","pPrice","pStock","pImage","pBadge"]
+    .forEach(id=>document.getElementById(id).value="");
+
+  document.getElementById("pFeatured").checked=false;
+  document.getElementById("pActive").checked=true;
+}
+
+function cancelForm(){
+  document.getElementById("productForm").style.display="none";
+  editingId = null;
+}
+
+async function saveProduct(){
+  if(!currentUser || currentUser.id!==ADMIN_ID){
+    alert("Please log in as admin.");
+    return;
+  }
+
+  const record = {
+    sku:document.getElementById("pSku").value.trim(),
+    name:document.getElementById("pName").value.trim(),
+    category:document.getElementById("pCategory").value,
+    description:document.getElementById("pDescription").value.trim(),
+    price:Number(document.getElementById("pPrice").value),
+    stock:Number(document.getElementById("pStock").value),
+    image_url:document.getElementById("pImage").value.trim() || null,
+    badge:document.getElementById("pBadge").value.trim() || null,
+    featured:document.getElementById("pFeatured").checked,
+    is_active:document.getElementById("pActive").checked,
+    updated_at:new Date().toISOString()
+  };
+
+  const msg = document.getElementById("formMessage");
+
+  if(!record.sku || !record.name || !Number.isFinite(record.price) ||
+     record.price<0 || !Number.isInteger(record.stock) || record.stock<0){
+    msg.textContent="Enter a SKU, product name, valid price and stock quantity.";
+    return;
+  }
+
+  msg.textContent="Saving...";
+
+  let result;
+  if(editingId){
+    result = await db.from("products").update(record).eq("id",editingId);
+  }else{
+    result = await db.from("products").insert(record);
+  }
+
+  if(result.error){
+    msg.textContent=result.error.message;
+    return;
+  }
+
+  msg.textContent="Product saved successfully.";
+  cancelForm();
+  await loadAdminProducts();
+  await loadProducts();
+}
+
+async function loadAdminProducts(){
+  const area = document.getElementById("adminProducts");
+  area.textContent="Loading products...";
+
+  const {data,error} = await db.from("products")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    area.textContent=error.message;
+    return;
+  }
+
+  if(!data.length){
+    area.textContent="No products added yet.";
+    return;
+  }
+
+  area.innerHTML = `
+    <table class="admin-list">
+      <tr><th>Product</th><th>Price</th><th>Actions</th></tr>
+      ${data.map(p=>`
+        <tr>
+          <td>${escapeHTML(p.name)}<br><small>${escapeHTML(p.sku)}</small></td>
+          <td>PKR ${Number(p.price).toLocaleString("en-PK")}</td>
+          <td>
+            <button onclick="editProduct('${p.id}')">Edit</button>
+            <button onclick="deleteProduct('${p.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("")}
+    </table>`;
+}
+
+async function editProduct(id){
+  const {data,error} = await db.from("products").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
+
+  editingId = id;
+  document.getElementById("formTitle").textContent="Edit Product";
+  document.getElementById("productForm").style.display="block";
+
+  document.getElementById("pSku").value=data.sku;
+  document.getElementById("pName").value=data.name;
+  document.getElementById("pCategory").value=data.category;
+  document.getElementById("pDescription").value=data.description || "";
+  document.getElementById("pPrice").value=data.price;
+  document.getElementById("pStock").value=data.stock;
+  document.getElementById("pImage").value=data.image_url || "";
+  document.getElementById("pBadge").value=data.badge || "";
+  document.getElementById("pFeatured").checked=!!data.featured;
+  document.getElementById("pActive").checked=!!data.is_active;
+}
+
+async function deleteProduct(id){
+  if(!confirm("Are you sure you want to delete this product?")) return;
+
+  const {error} = await db.from("products").delete().eq("id",id);
+  if(error){alert(error.message);return;}
+
+  await loadAdminProducts();
+  await loadProducts();
+}
+
+/* START */
+loadProducts();
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+  }
+});
+</script>
+</body>
+</html>
