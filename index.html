@@ -246,13 +246,48 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
   </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">THE ART OF EVERYDAY LUXURY</div>
-    <h1>Elegance in Every Detail.</h1>
-    <p>Discover thoughtfully selected clothing, home essentials and timeless accessories with ORENZO Premium Lifestyle.</p>
-    <a href="#products" class="btn gold">EXPLORE COLLECTION</a>
+
+<section class="hero-slider" id="home">
+
+  <div class="hero-slide active">
+    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1800" alt="Women's Fashion Collection">
+    <div class="hero-content">
+      <div class="eyebrow">ORENZO WOMEN'S COLLECTION</div>
+      <h1>Elegance in Every Detail.</h1>
+      <p>Discover beautiful fabrics and timeless styles for every occasion.</p>
+      <a href="#products" class="btn gold">SHOP NOW</a>
+    </div>
   </div>
+
+  <div class="hero-slide">
+    <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800" alt="Premium Home Collection">
+    <div class="hero-content">
+      <div class="eyebrow">ORENZO HOME COLLECTION</div>
+      <h1>Comfort Meets Luxury.</h1>
+      <p>Transform your home with elegant bedding and premium essentials.</p>
+      <a href="#products" class="btn gold">EXPLORE NOW</a>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1800" alt="Luxury Watches">
+    <div class="hero-content">
+      <div class="eyebrow">ORENZO TIMELESS ACCESSORIES</div>
+      <h1>Make Every Moment Count.</h1>
+      <p>Discover timeless accessories that complete your style.</p>
+      <a href="#products" class="btn gold">DISCOVER MORE</a>
+    </div>
+  </div>
+
+  <button class="slider-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+  <button class="slider-arrow next" onclick="changeSlide(1)">&#10095;</button>
+
+  <div class="slider-dots">
+    <button class="active" onclick="goToSlide(0)"></button>
+    <button onclick="goToSlide(1)"></button>
+    <button onclick="goToSlide(2)"></button>
+  </div>
+
 </section>
 
 <section class="section" id="collections">
