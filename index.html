@@ -46,7 +46,30 @@ header{
   height: auto;
   display: block;
 }
-nav{display:flex;gap:22px;font-size:12px}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+}
+
+nav a{
+  padding:11px 16px;
+  border:1px solid transparent;
+  border-radius:6px;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:all 0.3s ease;
+}
+
+nav a:hover{
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 5px 12px rgba(198,166,107,0.25);
+}
 nav a:hover{color:var(--gold)}
 .header-actions button{background:none;border:0;padding:8px}
 .hero{background:linear-gradient(90deg,#101d35dd,#101d3533),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800') center/cover;min-height:520px;color:white;display:flex;align-items:center;padding:8%}
