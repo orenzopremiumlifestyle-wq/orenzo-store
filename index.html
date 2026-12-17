@@ -261,6 +261,35 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
     height: 320px;
   }
 }
+  .hero-slide .hero-content {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.hero-slide .hero-content h1 {
+  color: #ffffff;
+}
+
+.hero-slide .hero-content p {
+  color: #ffffff;
+  line-height: 1.7;
+}
+
+.hero-slide .eyebrow {
+  color: var(--gold);
+}
+  .hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10,20,40,0.55),
+    rgba(10,20,40,0.05)
+  );
+  z-index: 1;
+  pointer-events: none;
+}
 </style>
 </head>
 
