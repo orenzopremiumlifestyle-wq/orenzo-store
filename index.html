@@ -70,7 +70,26 @@ nav a:hover{
   transform:translateY(-3px);
   box-shadow:0 5px 12px rgba(198,166,107,0.25);
 }
-nav a:hover{color:var(--gold)}
+
+nav a {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: var(--gold);
+  color: #000000;
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(198,166,107,0.25);
+  transform: translateY(-2px);
+}
 .header-actions button{background:none;border:0;padding:8px}
 .hero{background:linear-gradient(90deg,#101d35dd,#101d3533),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800') center/cover;min-height:520px;color:white;display:flex;align-items:center;padding:8%}
 .hero-content{max-width:550px}
