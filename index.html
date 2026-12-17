@@ -26,8 +26,12 @@ button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .top{background:var(--navy);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
 header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:5}
-.logo{font:28px Georgia;letter-spacing:4px;color:var(--navy)}
-.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);text-align:center}
+.logo img{
+  width:190px;
+  max-width:100%;
+  height:auto;
+  display:block;
+}
 nav{display:flex;gap:22px;font-size:12px}
 nav a:hover{color:var(--gold)}
 .header-actions button{background:none;border:0;padding:8px}
@@ -99,7 +103,9 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
 <div class="top">WELCOME TO ORENZO — PREMIUM LIFESTYLE</div>
 
 <header>
-  <a href="#" class="logo">ORENZO<small>PREMIUM LIFESTYLE</small></a>
+  <a href="#" class="logo">
+  <img src="logo.png" alt="ORENZO Premium Lifestyle">
+</a>
   <nav>
     <a href="#home">HOME</a>
     <a href="#collections">COLLECTIONS</a>
@@ -192,7 +198,9 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
 <footer id="footer">
   <div class="footer-grid">
     <div>
-      <div class="logo" style="color:white">ORENZO<small>PREMIUM LIFESTYLE</small></div>
+      <div class="logo">
+  <img src="logo.png" alt="ORENZO Premium Lifestyle">
+</div>
       <p>Clothing, home essentials and accessories.<br>Faisalabad, Punjab, Pakistan.</p>
     </div>
     <div>
