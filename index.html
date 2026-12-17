@@ -102,19 +102,28 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
 <body>
 <div class="top">WELCOME TO ORENZO — PREMIUM LIFESTYLE</div>
 
-<header>
-  <a href="#" class="logo">
-  <img src="logo.png" alt="ORENZO Premium Lifestyle">
-</a>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#collections">COLLECTIONS</a>
-    <a href="#products">SHOP</a>
-    <a href="#footer">CONTACT</a>
+
+<header class="main-header">
+  <a href="#home" class="logo">
+    <img src="logo.png" alt="ORENZO Premium Lifestyle">
+  </a>
+
+  <nav class="main-nav">
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#products">Shop</a>
+    <a href="#footer">Contact</a>
   </nav>
+
   <div class="header-actions">
-    <button onclick="openCart()">🛍 Cart (<span id="cartCount">0</span>)</button>
-    <button onclick="openAdmin()">⚙ Admin</button>
+    <button class="cart-btn" onclick="openCart()">
+      <span>🛍</span> Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <button class="admin-btn" onclick="openAdmin()">
+      <span>⚙</span> Admin
+    </button>
   </div>
 </header>
 
