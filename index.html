@@ -330,6 +330,117 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
   background: #c6a66b;
   border-color: #c6a66b;
 }
+  /* TABLET RESPONSIVE */
+@media (max-width: 900px) {
+  .main-header {
+    padding: 12px 3%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 170px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions button {
+    padding: 9px 12px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .main-header {
+    justify-content: center;
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo img {
+    width: 155px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+  }
+
+  nav a {
+    padding: 8px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-actions button {
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+
+  .hero-slider {
+    height: 320px;
+  }
+
+  .hero-slide .hero-content {
+    left: 7%;
+    right: 7%;
+    max-width: none;
+  }
+
+  .hero-slide h1 {
+    font-size: 30px;
+    margin: 12px 0;
+  }
+
+  .hero-slide p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .hero-slide .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .slider-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .slider-arrow.prev {
+    left: 8px;
+  }
+
+  .slider-arrow.next {
+    right: 8px;
+  }
+}
 </style>
 </head>
 
