@@ -290,6 +290,46 @@ footer p{color:#ccc;font-size:13px;line-height:1.8}
   z-index: 1;
   pointer-events: none;
 }
+  .slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: #14233f;
+  color: #c6a66b;
+  border: 1px solid #c6a66b;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider-arrow.prev { left: 20px; }
+.slider-arrow.next { right: 20px; }
+
+.slider-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+}
+
+.slider-dots button {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-dots button.active {
+  background: #c6a66b;
+  border-color: #c6a66b;
+}
 </style>
 </head>
 
