@@ -857,6 +857,44 @@ db.auth.onAuthStateChange((event,session)=>{
     currentUser=null;
   }
 });
+  db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+  }
+});
+  
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slider-dots button');
+
+function showSlide(index) {
+  if (!slides.length) return;
+
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === currentSlide);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentSlide);
+  });
+}
+
+function changeSlide(direction) {
+  showSlide(currentSlide + direction);
+}
+
+function goToSlide(index) {
+  showSlide(index);
+}
+
+setInterval(() => {
+  changeSlide(1);
+}, 4000);
+
+showSlide(0);
+
 </script>
 </body>
 </html>
